@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>КОТОЗАВОД — Завод по производству котиков</title>
+  <meta name="description" content="Собери своего идеального котика. Выбери окрас, характер и аксессуары — мы доставим счастье к вашей двери">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="/src/styles/main.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="header" id="header">
+    <div class="container">
+      <div class="header__inner">
+        <a href="/" class="logo">
+          <svg class="logo__icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M5 8C5 6 6 4 8 4C9 4 10 5 10 6M19 8C19 6 18 4 16 4C15 4 14 5 14 6M9 13H15M12 18C16 18 19 15 19 11C19 7 16 4 12 4C8 4 5 7 5 11C5 15 8 18 12 18Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>КОТОЗАВОД</span>
+        </a>
+
+        <nav class="nav">
+          <a href="#builder" class="nav__link">Собери котика</a>
+          <a href="#clients" class="nav__link">Счастливые клиенты</a>
+          <a href="#contacts" class="nav__link">Контакты</a>
+        </nav>
+
+        <div class="header__actions">
+          <button class="icon-btn" aria-label="Профиль">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <path d="M10 10C12.21 10 14 8.21 14 6C14 3.79 12.21 2 10 2C7.79 2 6 3.79 6 6C6 8.21 7.79 10 10 10ZM10 12C7.33 12 2 13.34 2 16V18H18V16C18 13.34 12.67 12 10 12Z" fill="currentColor"/>
+            </svg>
+          </button>
+          <a href="/cart.html" class="icon-btn cart-btn" aria-label="Корзина">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <path d="M17 18C17 18.55 16.55 19 16 19C15.45 19 15 18.55 15 18C15 17.45 15.45 17 16 17C16.55 17 17 17.45 17 18ZM7 17C6.45 17 6 17.45 6 18C6 18.55 6.45 19 7 19C7.55 19 8 18.55 8 18C8 17.45 7.55 17 7 17ZM7.17 13.75L7.2 13.63L8.1 12H14.55C15.3 12 15.96 11.59 16.3 10.97L19.16 5.96L17.42 5H17.41L16.31 7L14.55 10H8.53L8.4 9.73L6.16 5L5.21 3L4.27 1H1V3H3L6.6 10.59L5.25 13.04C5.09 13.32 5 13.65 5 14C5 15.1 5.9 16 7 16H17V14H7.42C7.29 14 7.17 13.89 7.17 13.75Z" fill="currentColor"/>
+            </svg>
+            <span class="cart-badge" id="cart-count">0</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="builder">
+    <div class="container">
+      <div class="hero__content">
+        <div class="hero__text">
+          <h1 class="hero__title">Собери своего котика</h1>
+          <p class="hero__subtitle">Выбери окрас, характер и аксессуары — мы доставим счастье к вашей двери</p>
+
+          <div class="hero__steps">
+            <div class="step">
+              <span class="step__number">1</span>
+              <span class="step__text">Порода и окрас</span>
+            </div>
+            <div class="step">
+              <span class="step__number">2</span>
+              <span class="step__text">Характер</span>
+            </div>
+            <div class="step">
+              <span class="step__number">3</span>
+              <span class="step__text">Возраст</span>
+            </div>
+            <div class="step">
+              <span class="step__number">4</span>
+              <span class="step__text">Аксессуары</span>
+            </div>
+            <div class="step">
+              <span class="step__number">5</span>
+              <span class="step__text">Доставка</span>
+            </div>
+            <div class="step">
+              <span class="step__number">6</span>
+              <span class="step__text">Оплата</span>
+            </div>
+          </div>
+
+          <div class="hero__actions">
+            <button class="btn btn--primary" onclick="scrollToCatalog()">Собрать</button>
+            <a href="/cart.html" class="btn btn--secondary">В корзину</a>
+          </div>
+        </div>
+
+        <div class="hero__preview">
+          <div class="preview-card">
+            <div class="preview-card__image">
+              <svg width="560" height="360" viewBox="0 0 560 360" fill="none">
+                <rect width="560" height="360" fill="#F3F4F6"/>
+                <path d="M280 120C260 120 240 140 240 160C240 180 260 200 280 200C300 200 320 180 320 160C320 140 300 120 280 120ZM250 140C250 130 255 125 260 125C265 125 270 130 270 135M310 140C310 130 305 125 300 125C295 125 290 130 290 135M270 165H290M280 180C290 180 295 175 295 170H265C265 175 270 180 280 180Z" stroke="#9CA3AF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                <text x="280" y="240" text-anchor="middle" fill="#9CA3AF" font-family="Manrope" font-size="16">Ваш будущий котик</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Catalog Section -->
+  <section class="catalog" id="catalog">
+    <div class="container">
+      <h2 class="section-title">КОТОЗАВОД</h2>
+      <div class="products-grid" id="products-grid">
+        <!-- Products will be generated by JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Clients Section -->
+  <section class="clients" id="clients">
+    <div class="container">
+      <h2 class="section-title">Счастливые клиенты</h2>
+      <div class="carousel">
+        <button class="carousel__btn carousel__btn--prev" aria-label="Предыдущий отзыв">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+
+        <div class="carousel__container">
+          <div class="carousel__track" id="carousel-track">
+            <!-- Reviews will be generated by JavaScript -->
+          </div>
+        </div>
+
+        <button class="carousel__btn carousel__btn--next" aria-label="Следующий отзыв">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="carousel__dots" id="carousel-dots">
+        <!-- Dots will be generated by JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Form Section -->
+  <section class="contact-form">
+    <div class="container">
+      <h2 class="section-title">Оставь заявку</h2>
+      <form class="form" id="contact-form">
+        <div class="form__row">
+          <div class="form__field">
+            <label for="name">Имя *</label>
+            <input type="text" id="name" name="name" required>
+          </div>
+          <div class="form__field">
+            <label for="phone">Телефон *</label>
+            <input type="tel" id="phone" name="phone" placeholder="+7 (___) ___-__-__" required>
+          </div>
+          <div class="form__field">
+            <label for="email">E-mail *</label>
+            <input type="email" id="email" name="email" required>
+          </div>
+        </div>
+
+        <div class="form__checkbox">
+          <input type="checkbox" id="agree" name="agree" required>
+          <label for="agree">Согласие на обработку персональных данных</label>
+        </div>
+
+        <button type="submit" class="btn btn--primary">Отправить</button>
+
+        <div class="form__message" id="form-message"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer" id="contacts">
+    <div class="container">
+      <div class="footer__content">
+        <div class="footer__about">
+          <h3>О компании</h3>
+          <p>КОТОЗАВОД — уникальный завод по производству котиков на заказ. Мы создаём пушистое счастье с 2024 года.</p>
+          <div class="footer__socials">
+            <a href="#" aria-label="VK">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M21.579 6.855c.14-.465 0-.806-.662-.806h-2.193c-.558 0-.813.295-.953.619 0 0-1.115 2.719-2.695 4.482-.51.513-.743.675-1.021.675-.139 0-.341-.162-.341-.627V6.855c0-.558-.161-.806-.626-.806H9.642c-.348 0-.558.258-.558.504 0 .528.79.65.871 2.138v3.228c0 .707-.127.836-.407.836-.743 0-2.551-2.729-3.624-5.853-.209-.607-.42-.852-.98-.852H2.752c-.627 0-.752.295-.752.619 0 .582.743 3.462 3.461 7.271 1.812 2.601 4.363 4.011 6.687 4.011 1.393 0 1.565-.313 1.565-.853v-1.966c0-.626.133-.752.574-.752.324 0 .882.164 2.183 1.417 1.486 1.486 1.732 2.153 2.567 2.153h2.192c.626 0 .939-.313.759-.931-.197-.615-.907-1.51-1.849-2.569-.512-.604-1.277-1.254-1.51-1.579-.325-.419-.232-.604 0-.976.001.001 2.672-3.761 2.95-5.04z" fill="currentColor"/>
+              </svg>
+            </a>
+            <a href="#" aria-label="Telegram">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.56c-.21 2.27-1.13 7.77-1.6 10.32-.2 1.08-.59 1.44-.97 1.47-.82.07-1.45-.54-2.24-.99-1.24-.71-1.94-1.16-3.14-1.86-1.39-.81-.49-1.26.3-1.99.21-.19 3.85-3.52 3.91-3.82.01-.04.02-.17-.06-.25-.09-.07-.21-.05-.3-.03-.13.03-2.18 1.39-6.16 4.08-.58.4-1.11.59-1.57.58-.52-.01-1.51-.29-2.24-.53-.9-.3-1.62-.46-1.56-.97.03-.27.39-.54 1.06-.83 4.16-1.81 6.93-3.01 8.32-3.59 3.96-1.66 4.79-1.95 5.32-1.96.12 0 .38.03.55.18.14.12.18.28.2.44-.01.08.01.25 0 .38z" fill="currentColor"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer__contacts">
+          <h3>Контакты</h3>
+          <p>📧 hello@kotozavod.ru</p>
+          <p>📞 +7 (800) 555-35-35</p>
+          <p>📍 Москва, ул. Котиковая, д. 9</p>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <p>© 2024 КОТОЗАВОД. Все права защищены.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
