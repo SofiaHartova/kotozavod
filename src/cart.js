@@ -1,9 +1,5 @@
-// ===== Cart Page Functionality =====
-
-// Cart state
 let cart = [];
 
-// ===== Utility Functions =====
 function formatPrice(price) {
   return `${price.toLocaleString('ru-RU')} ₽`;
 }
@@ -32,7 +28,6 @@ function calculateTotal() {
   return cart.reduce((total, item) => total + (item.price * item.quantity), 0);
 }
 
-// ===== Cart Rendering =====
 function renderCart() {
   const cartEmpty = document.getElementById('cart-empty');
   const cartItems = document.getElementById('cart-items');
@@ -42,33 +37,30 @@ function renderCart() {
   if (!cartEmpty || !cartItems || !cartTotal || !cartSidebar) return;
 
   if (cart.length === 0) {
-    // Show empty state
     cartEmpty.style.display = 'block';
     cartItems.style.display = 'none';
     cartTotal.style.display = 'none';
     cartSidebar.style.display = 'none';
   } else {
-    // Show cart items
     cartEmpty.style.display = 'none';
     cartItems.style.display = 'block';
     cartTotal.style.display = 'block';
     cartSidebar.style.display = 'block';
 
-    // Render items
     cartItems.innerHTML = '';
     for (const item of cart) {
       const itemEl = document.createElement('div');
       itemEl.className = 'cart-item';
+      
+      const catImage = generateCartCatImage(item);
+      
       itemEl.innerHTML = `
         <div class="cart-item__image">
-          <svg width="60" height="60" viewBox="0 0 100 100" fill="none">
-            <path d="M30 40C30 35 33 30 38 30C41 30 44 33 44 36M70 40C70 35 67 30 62 30C59 30 56 33 56 36M40 50H60M50 65C60 65 67 58 67 50C67 42 60 35 50 35C40 35 33 42 33 50C33 58 40 65 50 65Z"
-              stroke="#9CA3AF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
+          ${catImage}
         </div>
         <div class="cart-item__info">
           <div class="cart-item__name">${item.name}</div>
-          <div class="cart-item__details">${item.description}</div>
+          <div class="cart-item__details">${item.custom ? 'Собранный котик' : 'Готовый котик'}</div>
         </div>
         <div class="cart-item__price">${formatPrice(item.price)}</div>
         <div class="cart-item__controls">
@@ -87,9 +79,67 @@ function renderCart() {
       cartItems.appendChild(itemEl);
     }
 
-    // Update total
     updateTotal();
   }
+}
+
+function generateCartCatImage(item) {
+  if (!item.custom || !item.config) {
+    return `
+      <div style="font-size: 40px; text-align: center; line-height: 1; display: flex; align-items: center; justify-content: center; height: 60px;">
+        🐱
+      </div>
+    `;
+  }
+
+  const config = item.config;
+  let catEmoji = '🐱';
+  
+  if (config.breed === 'bengal') {
+    catEmoji = '🐅';
+  } else if (config.breed === 'persian') {
+    catEmoji = '🐈';
+  } else if (config.breed === 'magical') {
+    catEmoji = '✨';
+  } else if (config.breed === 'cyber') {
+    catEmoji = '🤖';
+  }
+
+  let accessoryEmoji = '';
+  if (config.accessory) {
+    switch (config.accessory) {
+      case 'collar':
+        accessoryEmoji = '🔗';
+        break;
+      case 'bow':
+        accessoryEmoji = '🎀';
+        break;
+      case 'hat':
+        accessoryEmoji = '🎩';
+        break;
+      case 'tie':
+        accessoryEmoji = '👔';
+        break;
+      case 'glasses':
+        accessoryEmoji = '🤓';
+        break;
+      case 'crown':
+        accessoryEmoji = '👑';
+        break;
+      case 'flower':
+        accessoryEmoji = '🌸';
+        break;
+    }
+  }
+
+  return `
+    <div style="font-size: 40px; text-align: center; line-height: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 60px;">
+      <div style="position: relative;">
+        ${catEmoji}
+        ${accessoryEmoji ? `<div style="position: absolute; top: -10px; left: 50%; transform: translateX(-50%); font-size: 20px;">${accessoryEmoji}</div>` : ''}
+      </div>
+    </div>
+  `;
 }
 
 function updateTotal() {
@@ -99,7 +149,6 @@ function updateTotal() {
   }
 }
 
-// ===== Cart Actions =====
 window.increaseQuantity = function(productId) {
   const item = cart.find(item => item.id === productId);
   if (item) {
@@ -127,7 +176,6 @@ window.removeFromCart = function(productId) {
   updateCartBadge();
 };
 
-// ===== Modal Functions =====
 function openCheckoutModal() {
   const modal = document.getElementById('checkout-modal');
   if (modal) {
@@ -159,7 +207,7 @@ function setupCheckoutForm() {
   }
 
   if (checkoutForm) {
-    checkoutForm.addEventListener('submit', (e) => {
+    checkoutForm.addEventListener('submit', async (e) => {
       e.preventDefault();
 
       const formData = new FormData(checkoutForm);
@@ -170,26 +218,55 @@ function setupCheckoutForm() {
         return;
       }
 
-      // Show success state
-      const modalForm = document.querySelector('.modal__form');
-      const modalSuccess = document.getElementById('checkout-success');
+      if (!api.isAuthenticated()) {
+        showAuthMessage('Для оформления заказа необходимо войти в аккаунт', 'error');
+        return;
+      }
 
-      if (modalForm && modalSuccess) {
-        modalForm.style.display = 'none';
-        modalSuccess.style.display = 'block';
+      try {
+        const orderItems = cart.map(item => ({
+          cat_id: item.db_id || item.id,
+          quantity: item.quantity,
+          price: item.price
+        }));
+
+        const orderData = {
+          items: orderItems,
+          delivery_address: document.getElementById('city')?.value || '',
+          delivery_floor: document.getElementById('floor')?.value || '',
+          delivery_comment: document.getElementById('comment')?.value || '',
+          call_before: document.getElementById('call-before')?.checked || false
+        };
+
+        const result = await api.createOrder(orderData);
+        
+        const modalForm = document.querySelector('.modal__form');
+        const modalSuccess = document.getElementById('checkout-success');
+
+        if (modalForm && modalSuccess) {
+          modalForm.style.display = 'none';
+          modalSuccess.style.display = 'block';
+        }
+
+        cart = [];
+        saveCartToLocalStorage();
+        updateCartBadge();
+        renderCart();
+
+      } catch (error) {
+        console.error('Order creation failed:', error);
+        showAuthMessage('Ошибка при создании заказа: ' + error.message, 'error');
       }
     });
   }
 }
 
-// ===== Initialize =====
 document.addEventListener('DOMContentLoaded', () => {
   loadCartFromLocalStorage();
   updateCartBadge();
   renderCart();
   setupCheckoutForm();
 
-  // Close modal on Escape key
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       window.closeModal();

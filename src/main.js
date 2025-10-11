@@ -1,21 +1,78 @@
-// ===== State Management =====
-
-// Cart state
 let cart = [];
 
-// Products data
-const products = [
-  { id: 1, name: 'Котик №1 — Ласковый коржик', description: 'Мягкий и пушистый, любит обниматься', price: 1500 },
-  { id: 2, name: 'Котик №2 — Снежный плюш', description: 'Белоснежный красавец с голубыми глазами', price: 1700 },
-  { id: 3, name: 'Котик №3 — Рыжий торопыжка', description: 'Энергичный и игривый, всегда в движении', price: 1600 },
-  { id: 4, name: 'Котик №4 — Граф Серый', description: 'Благородный и величественный', price: 1800 },
-  { id: 5, name: 'Котик №5 — Чёрный бархат', description: 'Загадочный и элегантный', price: 1900 },
-  { id: 6, name: 'Котик №6 — Тигровый шкодник', description: 'Полосатый озорник с характером', price: 1650 },
-  { id: 7, name: 'Котик №7 — Голубой мечтатель', description: 'Спокойный и задумчивый философ', price: 1750 },
-  { id: 8, name: 'Котик №8 — Белый зефир', description: 'Нежный как облачко, ласковый друг', price: 2000 }
-];
+let currentStep = 1;
+let catConfig = {
+  breed: null,
+  color: null,
+  personality: null,
+  age: null,
+  accessory: null
+};
 
-// Reviews data
+const catConfigs = {
+  breeds: {
+    british: { name: 'Британская', basePrice: 25000, rarity: 'common' },
+    persian: { name: 'Персидская', basePrice: 30000, rarity: 'common' },
+    maine: { name: 'Мейн-кун', basePrice: 35000, rarity: 'common' },
+    sphinx: { name: 'Сфинкс', basePrice: 40000, rarity: 'uncommon' },
+    siamese: { name: 'Сиамская', basePrice: 32000, rarity: 'common' },
+    bengal: { name: 'Бенгальская', basePrice: 45000, rarity: 'rare' },
+    russian: { name: 'Русская голубая', basePrice: 28000, rarity: 'uncommon' },
+    norwegian: { name: 'Норвежская лесная', basePrice: 38000, rarity: 'uncommon' },
+    ragdoll: { name: 'Рэгдолл', basePrice: 42000, rarity: 'rare' },
+    scottish: { name: 'Шотландская вислоухая', basePrice: 36000, rarity: 'uncommon' },
+    magical: { name: 'Магический', basePrice: 80000, rarity: 'legendary' },
+    cyber: { name: 'Кибер-кот', basePrice: 60000, rarity: 'epic' }
+  },
+  colors: {
+    gray: { name: 'серая', color: '#9CA3AF', pattern: 'solid' },
+    white: { name: 'белая', color: '#F3F4F6', pattern: 'solid' },
+    ginger: { name: 'рыжая', color: '#F59E0B', pattern: 'solid' },
+    pink: { name: 'розовая', color: '#FBB6CE', pattern: 'solid' },
+    black: { name: 'чёрная', color: '#1F2937', pattern: 'solid' },
+    brown: { name: 'коричневая', color: '#92400E', pattern: 'solid' },
+    cream: { name: 'кремовая', color: '#FEF3C7', pattern: 'solid' },
+    blue: { name: 'голубая', color: '#93C5FD', pattern: 'solid' },
+    tortie: { name: 'черепаховая', color: '#F59E0B', pattern: 'tortoiseshell' },
+    calico: { name: 'трёхцветная', color: '#F59E0B', pattern: 'calico' },
+    tabby: { name: 'полосатая', color: '#D97706', pattern: 'tabby' },
+    rainbow: { name: 'радужная', color: '#8B5CF6', pattern: 'rainbow' }
+  },
+  personalities: {
+    playful: { name: 'игривый', modifier: 1.0, emoji: '🎾' },
+    calm: { name: 'спокойный', modifier: 0.9, emoji: '😌' },
+    curious: { name: 'любознательный', modifier: 1.1, emoji: '🔍' },
+    lazy: { name: 'ленивый', modifier: 0.8, emoji: '😴' },
+    affectionate: { name: 'ласковый', modifier: 1.2, emoji: '🥰' },
+    independent: { name: 'независимый', modifier: 0.9, emoji: '😎' },
+    energetic: { name: 'энергичный', modifier: 1.1, emoji: '⚡' },
+    phlegmatic: { name: 'флегматичный', modifier: 0.8, emoji: '🧘' },
+    mischievous: { name: 'озорной', modifier: 1.0, emoji: '😈' },
+    wise: { name: 'мудрый', modifier: 1.3, emoji: '🧙' }
+  },
+  ages: {
+    kitten: { name: 'котёнок (2-6 мес)', modifier: 1.2, size: 'small' },
+    young: { name: 'молодой (6 мес - 2 года)', modifier: 1.0, size: 'medium' },
+    adult: { name: 'взрослый (2-7 лет)', modifier: 1.0, size: 'large' },
+    senior: { name: 'пожилой (7+ лет)', modifier: 0.9, size: 'large' },
+    ancient: { name: 'древний (10+ лет)', modifier: 1.5, size: 'large' }
+  },
+  accessories: {
+    none: { name: 'без аксессуаров', price: 0, type: 'none' },
+    collar: { name: 'с ошейником', price: 2000, type: 'collar' },
+    bow: { name: 'с бантом', price: 1500, type: 'bow' },
+    hat: { name: 'в шляпке', price: 3000, type: 'hat' },
+    tie: { name: 'с галстуком', price: 2500, type: 'tie' },
+    glasses: { name: 'в очках', price: 4000, type: 'glasses' },
+    mustache: { name: 'с усами', price: 1000, type: 'mustache' },
+    bandana: { name: 'с банданой', price: 1800, type: 'bandana' },
+    crown: { name: 'с короной', price: 8000, type: 'crown' },
+    cape: { name: 'с плащом', price: 5000, type: 'cape' },
+    bowtie: { name: 'с бабочкой', price: 2200, type: 'bowtie' },
+    flower: { name: 'с цветком', price: 1200, type: 'flower' }
+  }
+};
+
 const reviews = [
   { id: 1, name: 'Анна', text: 'Мой котик просто чудо! Ласковый и игривый, дети в восторге!', avatar: '😺' },
   { id: 2, name: 'Михаил', text: 'Отличное качество! Котик точно как на картинке, очень доволен покупкой.', avatar: '🐱' },
@@ -25,7 +82,6 @@ const reviews = [
   { id: 6, name: 'Сергей', text: 'Превзошло все ожидания! Котик умный и воспитанный.', avatar: '😼' }
 ];
 
-// ===== Utility Functions =====
 function formatPrice(price) {
   return `${price.toLocaleString('ru-RU')} ₽`;
 }
@@ -50,79 +106,319 @@ function updateCartBadge() {
   }
 }
 
-// ===== Product Functions =====
-function renderProducts() {
-  const grid = document.getElementById('products-grid');
-  if (!grid) return;
+function initializeCatBuilder() {
+  const optionCards = document.querySelectorAll('.option-card');
+  const nextBtn = document.getElementById('next-step');
+  const prevBtn = document.getElementById('prev-step');
+  const addToCartBtn = document.getElementById('add-to-cart');
 
-  grid.innerHTML = '';
-
-  products.forEach((product, index) => {
-    const card = document.createElement('div');
-    card.className = 'product-card';
-    card.style.animationDelay = `${index * 0.1}s`;
-
-    const isInCart = cart.some(item => item.id === product.id);
-
-    card.innerHTML = `
-      <div class="product-card__image">
-        <svg width="100" height="100" viewBox="0 0 100 100" fill="none">
-          <path d="M30 40C30 35 33 30 38 30C41 30 44 33 44 36M70 40C70 35 67 30 62 30C59 30 56 33 56 36M40 50H60M50 65C60 65 67 58 67 50C67 42 60 35 50 35C40 35 33 42 33 50C33 58 40 65 50 65Z"
-            stroke="#9CA3AF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </div>
-      <h3 class="product-card__title">${product.name}</h3>
-      <p class="product-card__description">${product.description}</p>
-      <div class="product-card__price">${formatPrice(product.price)}</div>
-      <button class="product-card__btn ${isInCart ? 'in-cart' : ''}"
-              data-product-id="${product.id}"
-              ${isInCart ? 'disabled' : ''}>
-        ${isInCart ? '✓ В корзине' : 'Добавить'}
-      </button>
-    `;
-
-    grid.appendChild(card);
+  optionCards.forEach(card => {
+    card.addEventListener('click', handleOptionSelect);
   });
 
-  // Add event listeners to buttons
-  const buttons = document.querySelectorAll('.product-card__btn');
-  for (const btn of buttons) {
-    btn.addEventListener('click', handleAddToCart);
+  if (nextBtn) nextBtn.addEventListener('click', nextStep);
+  if (prevBtn) prevBtn.addEventListener('click', prevStep);
+  if (addToCartBtn) addToCartBtn.addEventListener('click', addCustomCatToCart);
+
+  updateBuilderUI();
+}
+
+function handleOptionSelect(event) {
+  const card = event.currentTarget;
+  const step = card.closest('.builder__step');
+  const stepNumber = parseInt(step.dataset.step);
+
+  const siblings = step.querySelectorAll('.option-card');
+  siblings.forEach(sibling => sibling.classList.remove('active'));
+
+  card.classList.add('active');
+
+  switch (stepNumber) {
+    case 1:
+      catConfig.breed = card.dataset.breed;
+      catConfig.color = card.dataset.color;
+      break;
+    case 2:
+      catConfig.personality = card.dataset.personality;
+      break;
+    case 3:
+      catConfig.age = card.dataset.age;
+      break;
+    case 4:
+      catConfig.accessory = card.dataset.accessory;
+      break;
+  }
+
+  updateCatPreview();
+  updateBuilderUI();
+}
+
+function nextStep() {
+  if (currentStep < 4) {
+    currentStep++;
+    updateBuilderUI();
   }
 }
 
-function handleAddToCart(event) {
-  const button = event.target;
-  const productId = parseInt(button.dataset.productId || '0');
-  const product = products.find(p => p.id === productId);
+function prevStep() {
+  if (currentStep > 1) {
+    currentStep--;
+    updateBuilderUI();
+  }
+}
 
-  if (!product) return;
+function updateBuilderUI() {
+  const steps = document.querySelectorAll('.builder__step');
+  const nextBtn = document.getElementById('next-step');
+  const prevBtn = document.getElementById('prev-step');
+  const addToCartBtn = document.getElementById('add-to-cart');
 
-  // Check if already in cart
-  const existingItem = cart.find(item => item.id === productId);
-  if (existingItem) {
-    existingItem.quantity++;
-  } else {
-    cart.push({ ...product, quantity: 1 });
+  steps.forEach(step => {
+    const stepNumber = parseInt(step.dataset.step);
+    step.classList.toggle('active', stepNumber === currentStep);
+  });
+
+  if (prevBtn) {
+    prevBtn.style.display = currentStep > 1 ? 'block' : 'none';
   }
 
-  // Update button state
-  button.classList.add('in-cart');
-  button.textContent = '✓ В корзине';
-  button.disabled = true;
+  if (nextBtn && addToCartBtn) {
+    if (currentStep === 4) {
+      nextBtn.style.display = 'none';
+      addToCartBtn.style.display = 'block';
+    } else {
+      nextBtn.style.display = 'block';
+      addToCartBtn.style.display = 'none';
+    }
+  }
 
-  // Save and update UI
+  const currentStepEl = document.querySelector(`[data-step="${currentStep}"]`);
+  const hasSelection = currentStepEl && currentStepEl.querySelector('.option-card.active');
+  
+  if (nextBtn) {
+    nextBtn.disabled = !hasSelection;
+  }
+}
+
+function updateCatPreview() {
+  const preview = document.getElementById('builder-preview');
+  const info = document.getElementById('preview-info');
+  
+  if (!preview || !info) return;
+
+  if (!catConfig.breed || !catConfig.color) {
+    preview.innerHTML = `
+      <svg width="300" height="300" viewBox="0 0 300 300" fill="none">
+        <rect width="300" height="300" fill="#F3F4F6"/>
+        <text x="150" y="150" text-anchor="middle" fill="#9CA3AF" font-family="Manrope" font-size="16">Выберите параметры</text>
+        </svg>
+    `;
+    info.innerHTML = '<p>Выберите параметры для создания котика</p>';
+    return;
+  }
+
+  const breed = catConfigs.breeds[catConfig.breed];
+  const color = catConfigs.colors[catConfig.color];
+  const personality = catConfig.personality ? catConfigs.personalities[catConfig.personality] : null;
+  const age = catConfig.age ? catConfigs.ages[catConfig.age] : null;
+  const accessory = catConfig.accessory ? catConfigs.accessories[catConfig.accessory] : null;
+
+  let catSvg = generateCatSVG(color.color, accessory, catConfig.breed, catConfig.color, catConfig.personality);
+  preview.innerHTML = catSvg;
+
+  let description = `${breed.name} ${color.name}`;
+  if (personality) description += `, ${personality.name}`;
+  if (age) description += `, ${age.name}`;
+  if (accessory) description += `, ${accessory.name}`;
+
+  const price = calculateCatPrice();
+  info.innerHTML = `
+    <h4>${description}</h4>
+    <div class="preview-price">${formatPrice(price)}</div>
+  `;
+}
+
+function generateCatSVG(furColor, accessory, breed, color, personality) {
+  let catEmoji = '🐱';
+  
+  if (breed === 'bengal') {
+    catEmoji = '🐅';
+  } else if (breed === 'persian') {
+    catEmoji = '🐈';
+  } else if (breed === 'maine') {
+    catEmoji = '🐱';
+  } else if (breed === 'sphinx') {
+    catEmoji = '🐱';
+  } else if (breed === 'siamese') {
+    catEmoji = '🐱';
+  } else if (breed === 'russian') {
+    catEmoji = '🐱';
+  } else if (breed === 'norwegian') {
+    catEmoji = '🐱';
+  } else if (breed === 'ragdoll') {
+    catEmoji = '🐱';
+  } else if (breed === 'scottish') {
+    catEmoji = '🐱';
+  } else if (breed === 'magical') {
+    catEmoji = '✨';
+  } else if (breed === 'cyber') {
+    catEmoji = '🤖';
+  }
+
+  let accessoryEmoji = '';
+  if (accessory) {
+    switch (accessory.type) {
+      case 'collar':
+        accessoryEmoji = '🔗';
+        break;
+      case 'bow':
+        accessoryEmoji = '🎀';
+        break;
+      case 'hat':
+        accessoryEmoji = '🎩';
+        break;
+      case 'tie':
+        accessoryEmoji = '👔';
+        break;
+      case 'glasses':
+        accessoryEmoji = '🤓';
+        break;
+      case 'mustache':
+        accessoryEmoji = '🧔';
+        break;
+      case 'bandana':
+        accessoryEmoji = '🧕';
+        break;
+      case 'crown':
+        accessoryEmoji = '👑';
+        break;
+      case 'cape':
+        accessoryEmoji = '🦸';
+        break;
+      case 'bowtie':
+        accessoryEmoji = '🎀';
+        break;
+      case 'flower':
+        accessoryEmoji = '🌸';
+        break;
+    }
+  }
+
+  return `
+    <div style="font-size: 120px; text-align: center; line-height: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 300px;">
+      <div style="position: relative;">
+        ${catEmoji}
+        ${accessoryEmoji ? `<div style="position: absolute; top: -20px; left: 50%; transform: translateX(-50%); font-size: 40px;">${accessoryEmoji}</div>` : ''}
+      </div>
+    </div>
+  `;
+}
+
+function calculateCatPrice() {
+  if (!catConfig.breed) return 0;
+
+  const breed = catConfigs.breeds[catConfig.breed];
+  const personality = catConfig.personality ? catConfigs.personalities[catConfig.personality] : { modifier: 1.0 };
+  const age = catConfig.age ? catConfigs.ages[catConfig.age] : { modifier: 1.0 };
+  const accessory = catConfig.accessory ? catConfigs.accessories[catConfig.accessory] : { price: 0 };
+
+  const basePrice = breed.basePrice;
+  const personalityModifier = personality.modifier;
+  const ageModifier = age.modifier;
+  const accessoryPrice = accessory.price;
+
+  return Math.round((basePrice * personalityModifier * ageModifier) + accessoryPrice);
+}
+
+async function addCustomCatToCart() {
+  if (!catConfig.breed || !catConfig.color) return;
+
+  const breed = catConfigs.breeds[catConfig.breed];
+  const color = catConfigs.colors[catConfig.color];
+  const personality = catConfig.personality ? catConfigs.personalities[catConfig.personality] : null;
+  const age = catConfig.age ? catConfigs.ages[catConfig.age] : null;
+  const accessory = catConfig.accessory ? catConfigs.accessories[catConfig.accessory] : null;
+
+  let name = `${breed.name} ${color.name}`;
+  if (personality) name += `, ${personality.name}`;
+  if (age) name += `, ${age.name}`;
+  if (accessory) name += `, ${accessory.name}`;
+
+  const price = calculateCatPrice();
+  const id = Date.now();
+
+  const customCat = {
+    id,
+    name,
+    price,
+    quantity: 1,
+    custom: true,
+    config: { ...catConfig }
+  };
+
+  if (api.isAuthenticated()) {
+    try {
+      const catData = {
+        name,
+        breed: catConfig.breed,
+        color: catConfig.color,
+        personality: catConfig.personality,
+        age: catConfig.age,
+        accessory: catConfig.accessory,
+        price,
+        config: catConfig
+      };
+
+      const result = await api.createCat(catData);
+      customCat.db_id = result.id;
+      showSuccessMessage('Котик создан и добавлен в корзину!');
+    } catch (error) {
+      console.error('Failed to save cat to database:', error);
+      showSuccessMessage('Котик добавлен в корзину (локально)!');
+    }
+  } else {
+    showSuccessMessage('Котик добавлен в корзину!');
+  }
+
+  cart.push(customCat);
   saveCartToLocalStorage();
   updateCartBadge();
-
-  // Add animation
-  button.style.transform = 'scale(0.95)';
-  setTimeout(() => {
-    button.style.transform = '';
-  }, 200);
 }
 
-// ===== Carousel Functions =====
+function showSuccessMessage(message) {
+  const messageEl = document.createElement('div');
+  messageEl.className = 'success-message';
+  messageEl.textContent = message;
+  messageEl.style.cssText = `
+    position: fixed;
+    top: 100px;
+    right: 20px;
+    background: #10B981;
+    color: white;
+    padding: 16px 24px;
+    border-radius: 8px;
+    z-index: 1000;
+    font-family: 'Manrope', sans-serif;
+    font-weight: 500;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    transform: translateX(100%);
+    transition: transform 0.3s ease;
+  `;
+
+  document.body.appendChild(messageEl);
+
+  setTimeout(() => {
+    messageEl.style.transform = 'translateX(0)';
+  }, 100);
+
+  setTimeout(() => {
+    messageEl.style.transform = 'translateX(100%)';
+  setTimeout(() => {
+      document.body.removeChild(messageEl);
+    }, 300);
+  }, 3000);
+}
+
 let currentSlide = 0;
 
 function renderCarousel() {
@@ -131,7 +427,6 @@ function renderCarousel() {
 
   if (!track || !dotsContainer) return;
 
-  // Render review cards
   track.innerHTML = '';
   for (const review of reviews) {
     const card = document.createElement('div');
@@ -144,7 +439,6 @@ function renderCarousel() {
     track.appendChild(card);
   }
 
-  // Render dots
   dotsContainer.innerHTML = '';
   const slidesCount = Math.ceil(reviews.length / getVisibleSlides());
   for (let i = 0; i < slidesCount; i++) {
@@ -202,7 +496,6 @@ function goToSlide(index) {
   updateCarousel();
 }
 
-// ===== Form Functions =====
 function setupContactForm() {
   const form = document.getElementById('contact-form');
   if (!form) return;
@@ -259,7 +552,6 @@ function showFormMessage(message, type) {
   }, 5000);
 }
 
-// ===== Smooth Scroll =====
 function setupSmoothScroll() {
   const anchors = document.querySelectorAll('a[href^="#"]');
   for (const anchor of anchors) {
@@ -280,11 +572,11 @@ function setupSmoothScroll() {
 }
 
 // Global function for the onclick attribute
-window.scrollToCatalog = function() {
-  const catalog = document.getElementById('catalog');
-  if (catalog) {
+window.scrollToBuilder = function() {
+  const builder = document.getElementById('cat-builder');
+  if (builder) {
     const headerHeight = 72;
-    const targetPosition = catalog.offsetTop - headerHeight;
+    const targetPosition = builder.offsetTop - headerHeight;
     window.scrollTo({
       top: targetPosition,
       behavior: 'smooth'
@@ -292,11 +584,10 @@ window.scrollToCatalog = function() {
   }
 };
 
-// ===== Initialize =====
 document.addEventListener('DOMContentLoaded', () => {
   loadCartFromLocalStorage();
   updateCartBadge();
-  renderProducts();
+  initializeCatBuilder();
   renderCarousel();
   setupContactForm();
   setupSmoothScroll();
