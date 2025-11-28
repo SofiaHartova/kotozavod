@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 1000 1000">
+
+<defs>
+  <linearGradient id="furShade" x1="0" x2="0" y1="0" y2="1">
+    <stop offset="0%" stop-color="#cfd6dd"/>
+    <stop offset="100%" stop-color="#C9D1D9"/>
+  </linearGradient>
+  <style>
+    .fur { fill: url(#furShade); stroke: #374151; stroke-width: 16; stroke-linecap: round; stroke-linejoin: round; }
+    .furFlat { fill: #C9D1D9; stroke: #374151; stroke-width: 16; stroke-linecap: round; stroke-linejoin: round; }
+    .line { fill: none; stroke: #374151; stroke-width: 16; stroke-linecap: round; stroke-linejoin: round; }
+    .detail { fill: #111827; }
+    .inner { fill: #FFD1DC; stroke: #374151; stroke-width: 12; }
+    .soft { opacity: .18; }
+    .shine { fill: #dbe1e6; opacity:.25; }
+  </style>
+</defs>
+
+<rect width="1000" height="1000" fill="none"/>
+<g id="whiskers"><path class="line" d="M430 396 L360 390"/><path class="line" d="M430 410 L350 420"/><path class="line" d="M430 424 L350 452"/><path class="line" d="M570 396 L640 390"/><path class="line" d="M570 410 L650 420"/><path class="line" d="M570 424 L650 452"/></g>
+</svg>

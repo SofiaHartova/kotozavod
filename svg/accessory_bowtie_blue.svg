@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 1000 1000">
+
+<defs>
+  <linearGradient id="furShade" x1="0" x2="0" y1="0" y2="1">
+    <stop offset="0%" stop-color="#cfd6dd"/>
+    <stop offset="100%" stop-color="#C9D1D9"/>
+  </linearGradient>
+  <style>
+    .fur { fill: url(#furShade); stroke: #374151; stroke-width: 16; stroke-linecap: round; stroke-linejoin: round; }
+    .furFlat { fill: #C9D1D9; stroke: #374151; stroke-width: 16; stroke-linecap: round; stroke-linejoin: round; }
+    .line { fill: none; stroke: #374151; stroke-width: 16; stroke-linecap: round; stroke-linejoin: round; }
+    .detail { fill: #111827; }
+    .inner { fill: #FFD1DC; stroke: #374151; stroke-width: 12; }
+    .soft { opacity: .18; }
+    .shine { fill: #dbe1e6; opacity:.25; }
+  </style>
+</defs>
+
+<rect width="1000" height="1000" fill="none"/>
+<g id="bowtie"><circle cx="500" cy="500" r="12" fill="#93C5FD" stroke="#1E3A8A" stroke-width="4"/><path d="M488 500 C440 470 440 530 488 500 Z" fill="#3B82F6" stroke="#1E3A8A" stroke-width="4"/><path d="M512 500 C560 470 560 530 512 500 Z" fill="#3B82F6" stroke="#1E3A8A" stroke-width="4"/></g>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 1000 1000">
+
+<defs>
+  <linearGradient id="furShade" x1="0" x2="0" y1="0" y2="1">
+    <stop offset="0%" stop-color="#cfd6dd"/>
+    <stop offset="100%" stop-color="#C9D1D9"/>
+  </linearGradient>
+  <style>
+    .fur { fill: url(#furShade); stroke: #374151; stroke-width: 16; stroke-linecap: round; stroke-linejoin: round; }
+    .furFlat { fill: #C9D1D9; stroke: #374151; stroke-width: 16; stroke-linecap: round; stroke-linejoin: round; }
+    .line { fill: none; stroke: #374151; stroke-width: 16; stroke-linecap: round; stroke-linejoin: round; }
+    .detail { fill: #111827; }
+    .inner { fill: #FFD1DC; stroke: #374151; stroke-width: 12; }
+    .soft { opacity: .18; }
+    .shine { fill: #dbe1e6; opacity:.25; }
+  </style>
+</defs>
+
+<rect width="1000" height="1000" fill="none"/>
+<g id="collar"><path d="M400 480 Q500 440 600 480" fill="none" stroke="#EF4444" stroke-width="28" stroke-linecap="round"/><circle cx="500" cy="494" r="14" fill="#FCD34D" stroke="#B45309" stroke-width="4"/><line x1="500" y1="508" x2="500" y2="524" stroke="#B45309" stroke-width="4"/></g>
+</svg>

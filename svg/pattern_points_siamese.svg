@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 1000 1000">
+
+<defs>
+  <linearGradient id="furShade" x1="0" x2="0" y1="0" y2="1">
+    <stop offset="0%" stop-color="#fbe7ce"/>
+    <stop offset="100%" stop-color="#FBE4C8"/>
+  </linearGradient>
+  <style>
+    .fur { fill: url(#furShade); stroke: #8B6B4F; stroke-width: 16; stroke-linecap: round; stroke-linejoin: round; }
+    .furFlat { fill: #FBE4C8; stroke: #8B6B4F; stroke-width: 16; stroke-linecap: round; stroke-linejoin: round; }
+    .line { fill: none; stroke: #8B6B4F; stroke-width: 16; stroke-linecap: round; stroke-linejoin: round; }
+    .detail { fill: #1F2937; }
+    .inner { fill: #FFC8D2; stroke: #8B6B4F; stroke-width: 12; }
+    .soft { opacity: .18; }
+    .shine { fill: #fceddb; opacity:.25; }
+  </style>
+</defs>
+
+<rect width="1000" height="1000" fill="none"/>
+<g id="pattern_points"><path d="M360 300 L430 170 L470 300 Z" fill="#6B4F3A" opacity=".95"/><path d="M530 300 L570 170 L640 300 Z" fill="#6B4F3A" opacity=".95"/><ellipse cx="500" cy="380" rx="100" ry="80" fill="#6B4F3A" opacity=".95"/><ellipse cx="430" cy="840" rx="52" ry="68" fill="#6B4F3A" opacity=".95"/><ellipse cx="570" cy="840" rx="52" ry="68" fill="#6B4F3A" opacity=".95"/><circle cx="820" cy="420" r="40" fill="#6B4F3A" opacity=".95"/></g>
+</svg>
