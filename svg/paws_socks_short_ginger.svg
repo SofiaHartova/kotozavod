@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 1000 1000">
+
+<defs>
+  <linearGradient id="furShade" x1="0" x2="0" y1="0" y2="1">
+    <stop offset="0%" stop-color="#f5ad73"/>
+    <stop offset="100%" stop-color="#F4A261"/>
+  </linearGradient>
+  <style>
+    .fur { fill: url(#furShade); stroke: #6B3E1F; stroke-width: 16; stroke-linecap: round; stroke-linejoin: round; }
+    .furFlat { fill: #F4A261; stroke: #6B3E1F; stroke-width: 16; stroke-linecap: round; stroke-linejoin: round; }
+    .line { fill: none; stroke: #6B3E1F; stroke-width: 16; stroke-linecap: round; stroke-linejoin: round; }
+    .detail { fill: #1F2937; }
+    .inner { fill: #FFC3CF; stroke: #6B3E1F; stroke-width: 12; }
+    .soft { opacity: .18; }
+    .shine { fill: #f7c298; opacity:.25; }
+  </style>
+</defs>
+
+<rect width="1000" height="1000" fill="none"/>
+<g id="paws_front_socks"><ellipse class="furFlat" cx="430" cy="840" rx="52" ry="68"/><ellipse class="furFlat" cx="570" cy="840" rx="52" ry="68"/><rect x="380" y="822" width="100" height="28" fill="white" opacity=".9"/><rect x="520" y="822" width="100" height="28" fill="white" opacity=".9"/><path class="line" d="M402 862 h56"/><path class="line" d="M542 862 h56"/></g>
+</svg>

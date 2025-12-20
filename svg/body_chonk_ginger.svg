@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 1000 1000">
+
+<defs>
+  <linearGradient id="furShade" x1="0" x2="0" y1="0" y2="1">
+    <stop offset="0%" stop-color="#f5ad73"/>
+    <stop offset="100%" stop-color="#F4A261"/>
+  </linearGradient>
+  <style>
+    .fur { fill: url(#furShade); stroke: #6B3E1F; stroke-width: 16; stroke-linecap: round; stroke-linejoin: round; }
+    .furFlat { fill: #F4A261; stroke: #6B3E1F; stroke-width: 16; stroke-linecap: round; stroke-linejoin: round; }
+    .line { fill: none; stroke: #6B3E1F; stroke-width: 16; stroke-linecap: round; stroke-linejoin: round; }
+    .detail { fill: #1F2937; }
+    .inner { fill: #FFC3CF; stroke: #6B3E1F; stroke-width: 12; }
+    .soft { opacity: .18; }
+    .shine { fill: #f7c298; opacity:.25; }
+  </style>
+</defs>
+
+<rect width="1000" height="1000" fill="none"/>
+<g id="body_chonk"><ellipse class="fur" cx="500" cy="680" rx="280" ry="280"/><ellipse cx="500" cy="730" rx="170" ry="190" class="shine"/></g>
+</svg>

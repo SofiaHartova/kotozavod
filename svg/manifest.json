@@ -1,0 +1,19 @@
+{
+  "canvas": {
+    "width": 1000,
+    "height": 1000,
+    "viewBox": "0 0 1000 1000"
+  },
+  "order": [
+    "body_[sleek|chonk]_[ginger|gray|black|white|cream].svg",
+    "tail_[straight|curled|fluffy|bobtail]_[ginger|gray|black|white|cream].svg",
+    "paws_[default|socks_short|socks_long]_[ginger|gray|black|white|cream].svg",
+    "head_[round|oval|triangle|fluffy]_[ginger|gray|black|white|cream].svg",
+    "ears_[pointy|rounded|folded|tufted]_[ginger|gray|black|white|cream].svg",
+    "eyes_[round_(green|blue|amber|hetero)|almond_(teal|violet)|happy].svg",
+    "muzzle_[default|smile|tongue].svg",
+    "whiskers_default.svg",
+    "pattern_[tabby_ginger|tabby_gray|spots|tuxedo|calico|points_siamese].svg",
+    "accessory_[collar_red|collar_blue|bowtie_blue|bowtie_pink|glasses].svg"
+  ]
+}

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 1000 1000">
+
+<defs>
+  <linearGradient id="furShade" x1="0" x2="0" y1="0" y2="1">
+    <stop offset="0%" stop-color="#fbe7ce"/>
+    <stop offset="100%" stop-color="#FBE4C8"/>
+  </linearGradient>
+  <style>
+    .fur { fill: url(#furShade); stroke: #8B6B4F; stroke-width: 16; stroke-linecap: round; stroke-linejoin: round; }
+    .furFlat { fill: #FBE4C8; stroke: #8B6B4F; stroke-width: 16; stroke-linecap: round; stroke-linejoin: round; }
+    .line { fill: none; stroke: #8B6B4F; stroke-width: 16; stroke-linecap: round; stroke-linejoin: round; }
+    .detail { fill: #1F2937; }
+    .inner { fill: #FFC8D2; stroke: #8B6B4F; stroke-width: 12; }
+    .soft { opacity: .18; }
+    .shine { fill: #fceddb; opacity:.25; }
+  </style>
+</defs>
+
+<rect width="1000" height="1000" fill="none"/>
+<g id="pattern_calico" class="soft"><path d="M380 620 C420 560 470 560 520 600 C480 650 430 660 390 640 Z" fill="#F59E0B" opacity=".9"/><path d="M560 700 C600 680 640 690 660 740 C620 760 590 750 560 720 Z" fill="#1F2937" opacity=".9"/><path d="M520 300 C560 280 600 300 610 340 C570 350 540 340 520 320 Z" fill="#FFFFFF" opacity=".95"/></g>
+</svg>
