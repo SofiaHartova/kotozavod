@@ -17,5 +17,5 @@
 </defs>
 
 <rect width="1000" height="1000" fill="none"/>
-<g id="collar"><path d="M400 480 Q500 440 600 480" fill="none" stroke="#EF4444" stroke-width="28" stroke-linecap="round"/><circle cx="500" cy="494" r="14" fill="#FCD34D" stroke="#B45309" stroke-width="4"/><line x1="500" y1="508" x2="500" y2="524" stroke="#B45309" stroke-width="4"/></g>
+<g id="collar"><path d="M400 480 Q500 520 600 480" fill="none" stroke="#EF4444" stroke-width="28" stroke-linecap="round"/><circle cx="500" cy="506" r="14" fill="#FCD34D" stroke="#B45309" stroke-width="4"/><line x1="500" y1="520" x2="500" y2="536" stroke="#B45309" stroke-width="4"/></g>
 </svg>
