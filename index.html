@@ -55,6 +55,7 @@
 
           <div class="hero__actions">
             <button class="btn btn--primary" onclick="scrollToBuilder()">Начать сборку</button>
+            <button class="btn btn--secondary" onclick="createRandomCat()">Создать рандомного кота</button>
             <a href="/cart.html" class="btn btn--secondary">Мои котики</a>
           </div>
         </div>
@@ -105,131 +106,6 @@
             </div>
           </div>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="examples" id="examples">
-    <div class="container">
-      <h2 class="section-title">Примеры наших котиков</h2>
-      <p class="section-subtitle">Посмотрите, какие замечательные котики уже созданы на нашем заводе</p>
-      
-      <div class="examples-grid" id="examples-grid">
-        <div class="example-card">
-          <div class="example-card__image">
-            <svg width="200" height="200" viewBox="0 0 200 200" fill="none">
-              <circle cx="100" cy="100" r="80" fill="#9CA3AF"/>
-              <circle cx="80" cy="90" r="6" fill="#1F2937"/>
-              <circle cx="120" cy="90" r="6" fill="#1F2937"/>
-              <path d="M90 110C90 105 95 100 100 100C105 100 110 105 110 110" stroke="#1F2937" stroke-width="3" stroke-linecap="round"/>
-              <circle cx="100" cy="100" r="60" stroke="#F59E0B" stroke-width="4" fill="none"/>
-            </svg>
-          </div>
-          <div class="example-card__info">
-            <h3>Британская серая</h3>
-            <p>Спокойный, взрослый, с ошейником</p>
-            <div class="example-card__price">25,000 ₽</div>
-          </div>
-        </div>
-
-        <div class="example-card">
-          <div class="example-card__image">
-            <svg width="200" height="200" viewBox="0 0 200 200" fill="none">
-              <circle cx="100" cy="100" r="80" fill="#D97706"/>
-              <circle cx="80" cy="90" r="6" fill="#1F2937"/>
-              <circle cx="120" cy="90" r="6" fill="#1F2937"/>
-              <path d="M90 110C90 105 95 100 100 100C105 100 110 105 110 110" stroke="#1F2937" stroke-width="3" stroke-linecap="round"/>
-              <path d="M60 80L80 80M120 80L140 80M70 100L130 100M60 120L80 120M120 120L140 120M70 140L130 140" stroke="#92400E" stroke-width="2"/>
-            </svg>
-          </div>
-          <div class="example-card__info">
-            <h3>Бенгальская полосатая</h3>
-            <p>Энергичный, молодой, с галстуком</p>
-            <div class="example-card__price">45,000 ₽</div>
-          </div>
-        </div>
-
-        <div class="example-card">
-          <div class="example-card__image">
-            <svg width="200" height="200" viewBox="0 0 200 200" fill="none">
-              <circle cx="100" cy="100" r="80" fill="#93C5FD"/>
-              <circle cx="80" cy="90" r="6" fill="#1F2937"/>
-              <circle cx="120" cy="90" r="6" fill="#1F2937"/>
-              <path d="M90 110C90 105 95 100 100 100C105 100 110 105 110 110" stroke="#1F2937" stroke-width="3" stroke-linecap="round"/>
-              <circle cx="80" cy="90" r="12" fill="none" stroke="#1F2937" stroke-width="2"/>
-              <circle cx="120" cy="90" r="12" fill="none" stroke="#1F2937" stroke-width="2"/>
-              <path d="M92 90L108 90" stroke="#1F2937" stroke-width="2"/>
-            </svg>
-          </div>
-          <div class="example-card__info">
-            <h3>Русская голубая</h3>
-            <p>Любознательный, взрослый, в очках</p>
-            <div class="example-card__price">28,000 ₽</div>
-          </div>
-        </div>
-
-        <div class="example-card">
-          <div class="example-card__image">
-            <svg width="200" height="200" viewBox="0 0 200 200" fill="none">
-              <circle cx="100" cy="100" r="80" fill="#8B5CF6"/>
-              <circle cx="80" cy="90" r="6" fill="#F59E0B"/>
-              <circle cx="120" cy="90" r="6" fill="#EF4444"/>
-              <path d="M90 110C90 105 95 100 100 100C105 100 110 105 110 110" stroke="#10B981" stroke-width="3" stroke-linecap="round"/>
-              <path d="M60 60L70 70L60 80L50 70L60 60Z" fill="#F59E0B"/>
-              <path d="M140 60L150 70L140 80L130 70L140 60Z" fill="#EF4444"/>
-              <path d="M40 100L50 110L40 120L30 110L40 100Z" fill="#10B981"/>
-              <path d="M160 100L170 110L160 120L150 110L160 100Z" fill="#8B5CF6"/>
-              <circle cx="100" cy="50" r="2" fill="#F59E0B"/>
-            </svg>
-          </div>
-          <div class="example-card__info">
-            <h3>Магический радужный</h3>
-            <p>Мудрый, древний, с короной</p>
-            <div class="example-card__price">120,000 ₽</div>
-          </div>
-        </div>
-
-        <div class="example-card">
-          <div class="example-card__image">
-            <svg width="200" height="200" viewBox="0 0 200 200" fill="none">
-              <circle cx="100" cy="100" r="80" fill="#6B7280"/>
-              <circle cx="80" cy="90" r="6" fill="#10B981"/>
-              <circle cx="120" cy="90" r="6" fill="#10B981"/>
-              <path d="M90 110C90 105 95 100 100 100C105 100 110 105 110 110" stroke="#10B981" stroke-width="3" stroke-linecap="round"/>
-              <rect x="60" y="60" width="80" height="60" rx="8" fill="none" stroke="#10B981" stroke-width="3"/>
-              <path d="M80 80L90 90L100 80L110 90L120 80" stroke="#10B981" stroke-width="2"/>
-              <circle cx="100" cy="50" r="4" fill="#10B981"/>
-            </svg>
-          </div>
-          <div class="example-card__info">
-            <h3>Кибер-кот</h3>
-            <p>Независимый, взрослый, с плащом</p>
-            <div class="example-card__price">75,000 ₽</div>
-          </div>
-        </div>
-
-        <div class="example-card">
-          <div class="example-card__image">
-            <svg width="200" height="200" viewBox="0 0 200 200" fill="none">
-              <circle cx="100" cy="100" r="80" fill="#F59E0B"/>
-              <circle cx="50" cy="50" r="20" fill="#1F2937"/>
-              <circle cx="150" cy="50" r="20" fill="#F3F4F6"/>
-              <circle cx="100" cy="150" r="15" fill="#1F2937"/>
-              <circle cx="80" cy="90" r="6" fill="#1F2937"/>
-              <circle cx="120" cy="90" r="6" fill="#1F2937"/>
-              <path d="M90 110C90 105 95 100 100 100C105 100 110 105 110 110" stroke="#1F2937" stroke-width="3" stroke-linecap="round"/>
-            </svg>
-          </div>
-          <div class="example-card__info">
-            <h3>Рэгдолл трёхцветная</h3>
-            <p>Ласковый, молодой, с цветком</p>
-            <div class="example-card__price">50,000 ₽</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="examples__actions">
-        <button class="btn btn--primary" onclick="scrollToBuilder()">Создать своего</button>
       </div>
     </div>
   </section>

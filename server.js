@@ -1,3 +1,5 @@
+require('dotenv').config();
+
 const express = require('express');
 const sqlite3 = require('sqlite3').verbose();
 const cors = require('cors');
@@ -5,6 +7,7 @@ const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const path = require('path');
 const fs = require('fs');
+const { sendRegistrationEmail, sendOrderConfirmationEmail } = require('./emailService');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -128,7 +131,7 @@ app.post('/api/auth/register', async (req, res) => {
       db.run(
         'INSERT INTO users (email, password, name, phone) VALUES (?, ?, ?, ?)',
         [email, hashedPassword, name, phone],
-        function(err) {
+        async function(err) {
           if (err) {
             return res.status(500).json({ error: 'Failed to create user' });
           }
@@ -138,6 +141,11 @@ app.post('/api/auth/register', async (req, res) => {
             JWT_SECRET,
             { expiresIn: '7d' }
           );
+
+          // Отправляем email при регистрации (не блокируем ответ, если email не отправится)
+          sendRegistrationEmail(email, name).catch(err => {
+            console.error('Failed to send registration email:', err);
+          });
 
           res.json({
             token,
@@ -264,10 +272,14 @@ app.get('/api/cats/:id', (req, res) => {
 });
 
 app.post('/api/orders', authenticateToken, (req, res) => {
-  const { items, delivery_address, delivery_floor, delivery_comment, call_before } = req.body;
+  const { items, delivery_address, delivery_floor, delivery_comment, call_before, email, fullname } = req.body;
 
   if (!items || !Array.isArray(items) || items.length === 0) {
     return res.status(400).json({ error: 'Order items are required' });
+  }
+
+  if (!email || !fullname) {
+    return res.status(400).json({ error: 'Email and fullname are required' });
   }
 
   const total_price = items.reduce((sum, item) => sum + (item.price * item.quantity), 0);
@@ -293,9 +305,50 @@ app.post('/api/orders', authenticateToken, (req, res) => {
 
       insertItem.finalize();
 
-      res.json({
-        id: orderId,
-        message: 'Order created successfully'
+      // Получаем детали товаров для email
+      const catIds = items.map(item => item.cat_id);
+      const placeholders = catIds.map(() => '?').join(',');
+      
+      db.all(`SELECT id, name FROM cats WHERE id IN (${placeholders})`, catIds, async (err, cats) => {
+        if (err) {
+          console.error('Error fetching cats for email:', err);
+          // Продолжаем даже если не удалось получить имена
+          return res.json({
+            id: orderId,
+            message: 'Order created successfully'
+          });
+        }
+
+        // Формируем список товаров с именами
+        const orderItems = items.map(item => {
+          const cat = cats.find(c => c.id === item.cat_id);
+          return {
+            name: cat ? cat.name : 'Котик',
+            quantity: item.quantity,
+            price: item.price
+          };
+        });
+
+        // Подготавливаем данные для email
+        const orderDetails = {
+          orderId: orderId,
+          items: orderItems,
+          totalPrice: total_price,
+          deliveryAddress: delivery_address,
+          deliveryFloor: delivery_floor,
+          deliveryComment: delivery_comment,
+          callBefore: call_before
+        };
+
+        // Отправляем email с деталями заказа (не блокируем ответ, если email не отправится)
+        sendOrderConfirmationEmail(email, fullname, orderDetails).catch(err => {
+          console.error('Failed to send order confirmation email:', err);
+        });
+
+        res.json({
+          id: orderId,
+          message: 'Order created successfully'
+        });
       });
     }
   );

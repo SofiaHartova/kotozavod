@@ -241,9 +241,8 @@ function parseManifest() {
       svgPath: `/svg/${combo.filename}`
     }));
 
-    if (!catConfig[stepId] && options.length > 0) {
-      catConfig[stepId] = options[0].value;
-    }
+    // Не устанавливаем дефолтные значения автоматически - пусть пользователь выбирает
+    // Это предотвращает автоматический выбор ginger (рыжего) цвета
 
     return {
       id: stepId,
@@ -331,14 +330,17 @@ function renderStepsToContainer(container) {
     stepElement.innerHTML = `
       <h3 class="builder__step-title">${index + 1}. ${step.name}</h3>
       <div class="options-grid" id="options-for-step-${step.id}">
-        ${step.options.map(option => `
-          <div class="option-card" data-step-id="${step.id}" data-option-value="${option.value}">
+        ${step.options.map(option => {
+          const isActive = catConfig[step.id] === option.value ? 'active' : '';
+          return `
+          <div class="option-card ${isActive}" data-step-id="${step.id}" data-option-value="${option.value}">
             <div class="option-card__image">
               <img src="${option.svgPath}" alt="${option.displayName}" onerror="this.style.display='none'">
             </div>
             <span class="option-card__name">${option.displayName}</span>
           </div>
-        `).join('')}
+        `;
+        }).join('')}
       </div>
     `;
     container.appendChild(stepElement);
@@ -364,6 +366,73 @@ function handleOptionSelect(event) {
   card.classList.add('active');
 
   catConfig[stepId] = optionValue;
+  
+  // Отладка для body
+  if (stepId === 'body') {
+    console.log(`🎨 Body selected: value="${optionValue}", saved to catConfig.body`);
+  }
+
+  // Если выбран body, применяем цвет ко всем частям, которые зависят от цвета
+  if (stepId === 'body') {
+    const colorParts = optionValue.split('_');
+    const colors = ['ginger', 'gray', 'black', 'white', 'cream'];
+    const selectedColor = colorParts.find(part => colors.includes(part)) || colorParts[colorParts.length - 1];
+    
+    // Применяем цвет к tail, paws, head, ears
+    const colorDependentSteps = ['tail', 'paws', 'head', 'ears'];
+    colorDependentSteps.forEach(dependentStepId => {
+      const step = builderSteps.find(s => s.id === dependentStepId);
+      if (step && step.options.length > 0) {
+        // Если значение еще не выбрано, берем первую опцию с нужным цветом
+        let currentValue = catConfig[dependentStepId];
+        
+        if (!currentValue) {
+          // Ищем первую опцию с выбранным цветом
+          const colorOption = step.options.find(opt => {
+            const parts = opt.value.split('_');
+            return parts.includes(selectedColor);
+          });
+          if (colorOption) {
+            currentValue = colorOption.value;
+          } else {
+            // Если не нашли, берем первую опцию и заменяем цвет
+            currentValue = step.options[0].value;
+          }
+        }
+        
+        // Извлекаем части без цвета
+        const currentParts = currentValue.split('_');
+        const lastPart = currentParts[currentParts.length - 1];
+        
+        // Если последняя часть - цвет, заменяем её
+        if (colors.includes(lastPart)) {
+          currentParts[currentParts.length - 1] = selectedColor;
+        } else {
+          // Если цвета нет, добавляем его
+          currentParts.push(selectedColor);
+        }
+        
+        const newValue = currentParts.join('_');
+        
+        // Проверяем, существует ли такая опция
+        const optionExists = step.options.find(opt => opt.value === newValue);
+        if (optionExists) {
+          catConfig[dependentStepId] = newValue;
+          
+          // Обновляем активную карточку в UI
+          const stepElement = document.querySelector(`.builder__step[data-step="${builderSteps.indexOf(step)}"]`);
+          if (stepElement) {
+            stepElement.querySelectorAll('.option-card').forEach(card => {
+              card.classList.remove('active');
+              if (card.dataset.optionValue === newValue) {
+                card.classList.add('active');
+              }
+            });
+          }
+        }
+      }
+    });
+  }
 
   updateCatPreview();
   updateBuilderUI();
@@ -437,6 +506,15 @@ async function updateCatPreview() {
   // Генерируем промежуточный SVG на основе выбранных шагов
   let partialSvg = await generateCatSVG();
   preview.innerHTML = partialSvg;
+  
+  // Принудительно обновляем превью если выбран body (для гарантии обновления цвета)
+  if (catConfig.body) {
+    // Небольшая задержка для гарантии обновления
+    setTimeout(async () => {
+      const updatedSvg = await generateCatSVG();
+      preview.innerHTML = updatedSvg;
+    }, 100);
+  }
 
   // Формируем описание на русском
   const descriptionParts = [];
@@ -467,9 +545,89 @@ async function generateCatSVG() {
   
   let svgContent = `<svg width="${MANIFEST.canvas.width}" height="${MANIFEST.canvas.height}" viewBox="${MANIFEST.canvas.viewBox}" fill="none" xmlns="http://www.w3.org/2000/svg">`;
 
-  for (const step of builderSteps) {
-    if (catConfig[step.id] && !step.isSummary) {
-      const selectedOption = step.options.find(opt => opt.value === catConfig[step.id]);
+  // Получаем цвет из body, если он выбран
+  let selectedColor = null;
+  if (catConfig.body) {
+    const bodyParts = catConfig.body.split('_');
+    const colors = ['ginger', 'gray', 'black', 'white', 'cream'];
+    selectedColor = bodyParts.find(part => colors.includes(part)) || bodyParts[bodyParts.length - 1];
+  }
+
+  // Порядок загрузки важен - сначала body, потом остальное
+  const stepOrder = ['body', 'tail', 'paws', 'head', 'ears', 'eyes', 'muzzle', 'whiskers', 'pattern', 'accessory'];
+  
+  for (const stepId of stepOrder) {
+    const step = builderSteps.find(s => s.id === stepId);
+    if (!step || step.isSummary) continue;
+    
+    if (catConfig[step.id]) {
+      let optionValue = catConfig[step.id];
+      
+      // Для body - КРИТИЧЕСКИ ВАЖНО: используем ТОЧНО выбранное значение, без fallback!
+      if (step.id === 'body') {
+        // Ищем ТОЧНОЕ совпадение по value
+        let selectedOption = step.options.find(opt => opt.value === optionValue);
+        
+        if (!selectedOption) {
+          // Если не нашли, пробуем найти по filename
+          const bodyFilename = `body_${optionValue}.svg`;
+          selectedOption = step.options.find(opt => opt.filename === bodyFilename);
+        }
+        
+        if (selectedOption) {
+          // Загружаем SVG с кеш-бастером чтобы избежать кеширования
+          try {
+            const cacheBuster = `?t=${Date.now()}`;
+            const response = await fetch(selectedOption.svgPath + cacheBuster);
+            if (response.ok) {
+              const svgPart = await response.text();
+              const innerSvgContent = svgPart.replace(/<svg[^>]*?>|<\/svg>/g, '');
+              svgContent += innerSvgContent;
+              console.log(`✅ Body SVG loaded: ${selectedOption.svgPath}, value: ${optionValue}, color: ${selectedColor || 'unknown'}`);
+            } else {
+              console.error(`❌ Could not load body SVG: ${selectedOption.svgPath} - ${response.statusText}`);
+            }
+          } catch (error) {
+            console.error(`❌ Error fetching body SVG:`, error);
+          }
+        } else {
+          console.error(`❌ Body option NOT FOUND! Value: ${optionValue}, Available:`, step.options.map(o => o.value));
+        }
+        continue; // Пропускаем остальную логику для body
+      }
+      
+      // Для остальных частей - применяем цвет из body
+      const colorDependentSteps = ['tail', 'paws', 'head', 'ears'];
+      if (selectedColor && colorDependentSteps.includes(step.id)) {
+        const valueParts = optionValue.split('_');
+        const colors = ['ginger', 'gray', 'black', 'white', 'cream'];
+        const lastPart = valueParts[valueParts.length - 1];
+        
+        // Если последняя часть - цвет, заменяем его
+        if (colors.includes(lastPart)) {
+          valueParts[valueParts.length - 1] = selectedColor;
+          optionValue = valueParts.join('_');
+        } else {
+          // Если цвета нет, добавляем его
+          optionValue = `${optionValue}_${selectedColor}`;
+        }
+      }
+      
+      // Ищем точное совпадение
+      let selectedOption = step.options.find(opt => opt.value === optionValue);
+      
+      // Если не нашли, ищем вариант с правильным цветом (для других частей)
+      if (!selectedOption && selectedColor && colorDependentSteps.includes(step.id)) {
+        selectedOption = step.options.find(opt => {
+          const optParts = opt.value.split('_');
+          const configParts = optionValue.split('_');
+          // Сравниваем структуру без цвета
+          const optWithoutColor = optParts.filter(p => !['ginger', 'gray', 'black', 'white', 'cream'].includes(p));
+          const configWithoutColor = configParts.filter(p => !['ginger', 'gray', 'black', 'white', 'cream'].includes(p));
+          return optWithoutColor.join('_') === configWithoutColor.join('_') && optParts.includes(selectedColor);
+        });
+      }
+      
       if (selectedOption) {
         try {
           const response = await fetch(selectedOption.svgPath);
@@ -483,6 +641,8 @@ async function generateCatSVG() {
         } catch (error) {
           console.error(`Error fetching SVG for ${selectedOption.svgPath}:`, error);
         }
+      } else {
+        console.warn(`Option not found for ${step.id}: ${optionValue}`);
       }
     }
   }
@@ -490,6 +650,94 @@ async function generateCatSVG() {
   svgContent += '</svg>';
   return svgContent;
 }
+
+// Создание рандомного кота
+window.createRandomCat = function() {
+  if (!MANIFEST || builderSteps.length === 0) {
+    showSuccessMessage('Загрузка конструктора...');
+    setTimeout(() => {
+      if (builderSteps.length > 0) {
+        createRandomCat();
+      }
+    }, 500);
+    return;
+  }
+
+  // Выбираем случайный цвет для всех частей
+  const colors = ['ginger', 'gray', 'black', 'white', 'cream'];
+  const randomColor = colors[Math.floor(Math.random() * colors.length)];
+
+  // Сбрасываем конфигурацию
+  catConfig = {};
+
+  // Для каждого шага выбираем случайную опцию
+  for (const step of builderSteps) {
+    if (step.isSummary) {
+      catConfig[step.id] = 'ready';
+      continue;
+    }
+
+    if (step.options.length === 0) continue;
+
+    let randomOption;
+    
+    // Для частей, зависящих от цвета, выбираем опцию с выбранным цветом
+    const colorDependentSteps = ['body', 'tail', 'paws', 'head', 'ears'];
+    if (colorDependentSteps.includes(step.id)) {
+      // Фильтруем опции с нужным цветом
+      const colorOptions = step.options.filter(opt => {
+        const parts = opt.value.split('_');
+        return parts.includes(randomColor);
+      });
+      
+      if (colorOptions.length > 0) {
+        randomOption = colorOptions[Math.floor(Math.random() * colorOptions.length)];
+      } else {
+        randomOption = step.options[Math.floor(Math.random() * step.options.length)];
+      }
+    } else {
+      // Для остальных частей выбираем любую опцию
+      randomOption = step.options[Math.floor(Math.random() * step.options.length)];
+    }
+
+    if (randomOption) {
+      catConfig[step.id] = randomOption.value;
+    }
+  }
+
+  // Прокручиваем к конструктору
+  scrollToBuilder();
+  
+  // Обновляем UI
+  renderBuilderSteps();
+  
+  // Устанавливаем текущий шаг на последний (summary)
+  currentStep = builderSteps.length - 1;
+  updateBuilderUI();
+  updateCatPreview();
+  
+  // Обновляем активные карточки
+  setTimeout(() => {
+    for (const step of builderSteps) {
+      if (step.isSummary) continue;
+      if (catConfig[step.id]) {
+        const stepElement = document.querySelector(`.builder__step[data-step="${builderSteps.indexOf(step)}"]`);
+        if (stepElement) {
+          const card = stepElement.querySelector(`[data-option-value="${catConfig[step.id]}"]`);
+          if (card) {
+            stepElement.querySelectorAll('.option-card').forEach(c => c.classList.remove('active'));
+            card.classList.add('active');
+          }
+        }
+      }
+    }
+    
+    // Автоматически добавляем кота в корзину
+    addCustomCatToCart();
+  }, 200);
+  
+  showSuccessMessage('Рандомный котик создан и добавлен в корзину! 🎲');
+};
 
 // Загрузка дефолтного кота для hero секции
 async function loadDefaultCat() {

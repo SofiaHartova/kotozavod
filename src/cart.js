@@ -235,7 +235,9 @@ function setupCheckoutForm() {
           delivery_address: document.getElementById('city')?.value || '',
           delivery_floor: document.getElementById('floor')?.value || '',
           delivery_comment: document.getElementById('comment')?.value || '',
-          call_before: document.getElementById('call-before')?.checked || false
+          call_before: document.getElementById('call-before')?.checked || false,
+          email: email,
+          fullname: fullname
         };
 
         const result = await api.createOrder(orderData);
